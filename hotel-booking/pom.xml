@@ -19,6 +19,8 @@
         <wiremock.version>3.9.1</wiremock.version>
         <resilience4j.version>2.2.0</resilience4j.version>
         <shedlock.version>5.13.0</shedlock.version>
+        <freemarker.version>2.3.35</freemarker.version>
+        <openhtmltopdf.version>1.2.2</openhtmltopdf.version>
     </properties>
 
     <dependencies>
@@ -109,6 +111,21 @@
             <groupId>net.javacrumbs.shedlock</groupId>
             <artifactId>shedlock-provider-jdbc-template</artifactId>
             <version>${shedlock.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.github.openhtmltopdf</groupId>
+            <artifactId>openhtmltopdf-pdfbox</artifactId>
+            <version>${openhtmltopdf.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-logging</groupId>
+                    <artifactId>commons-logging</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>io.grpc</groupId>
