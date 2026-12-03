@@ -654,3 +654,60 @@ Authorization: Bearer {{admin_token}}
 ### 12.12 Звичайний користувач не може запустити імпорт (403)
 POST http://localhost:8080/api/imports/rooms?file=rooms-2027.csv
 Authorization: Bearer {{user_token}}
+
+### ================= 13. ДОКУМЕНТИ І ЗВІТИ (лаба 12) =================
+
+@carol_booking = 29
+@other_booking = 30
+
+### 13.1 Підтвердження свого бронювання (carol, 200 PDF)
+GET http://localhost:8080/api/bookings/{{carol_booking}}/confirmation.pdf
+Authorization: Bearer {{user_token}}
+
+>>! target/documents/confirmation-carol.pdf
+
+### 13.2 Підтвердження чужого бронювання (carol, 404)
+GET http://localhost:8080/api/bookings/{{other_booking}}/confirmation.pdf
+Authorization: Bearer {{user_token}}
+
+### 13.3 Підтвердження будь-якого бронювання (bob, ADMIN, 200 PDF)
+GET http://localhost:8080/api/bookings/{{other_booking}}/confirmation.pdf
+Authorization: Bearer {{admin_token}}
+
+>>! target/documents/confirmation-admin.pdf
+
+### 13.4 Звіт без фільтра (422, забагато записів)
+GET http://localhost:8080/api/reports/bookings.pdf
+Authorization: Bearer {{admin_token}}
+
+### 13.5 Звіт за пів року (200 PDF, кілька сторінок)
+GET http://localhost:8080/api/reports/bookings.pdf?from=2027-01-01&to=2027-06-30
+Authorization: Bearer {{admin_token}}
+
+>>! target/documents/bookings-report.pdf
+
+### 13.6 Звіт з переплутаними датами (400)
+GET http://localhost:8080/api/reports/bookings.pdf?from=2027-06-30&to=2027-01-01
+Authorization: Bearer {{admin_token}}
+
+### 13.7 Звіт від звичайного користувача (403)
+GET http://localhost:8080/api/reports/bookings.pdf?from=2027-01-01&to=2027-06-30
+Authorization: Bearer {{user_token}}
+
+### 13.8 Рахунок carol, перший запит (generated)
+GET http://localhost:8080/api/bookings/{{carol_booking}}/invoice.pdf
+Authorization: Bearer {{user_token}}
+
+>>! target/documents/invoice-first.pdf
+
+### 13.9 Рахунок carol, повторний запит (stored)
+GET http://localhost:8080/api/bookings/{{carol_booking}}/invoice.pdf
+Authorization: Bearer {{user_token}}
+
+>>! target/documents/invoice-again.pdf
+
+### 13.10 CSV усіх бронювань (ADMIN)
+GET http://localhost:8080/api/reports/bookings.csv
+Authorization: Bearer {{admin_token}}
+
+>>! target/documents/bookings.csv
