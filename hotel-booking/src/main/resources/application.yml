@@ -31,6 +31,10 @@ spring:
     jdbc:
       initialize-schema: never
 
+  freemarker:
+    enabled: false
+    check-template-location: false
+
   security:
     oauth2:
       resourceserver:
@@ -129,6 +133,19 @@ import:
     chunk-size: 5
     skip-limit: 10
 
+documents:
+  time-zone: Europe/Kyiv
+  language-tag: uk-UA
+  regular-font: reports/fonts/DejaVuSans.ttf
+  bold-font: reports/fonts/DejaVuSans-Bold.ttf
+  check-in-time: "14:00"
+  check-out-time: "12:00"
+  long-stay-nights: 7
+  long-stay-discount-percent: 10
+  invoice-payment-days: 3
+  report-max-rows: 200
+
 logging:
   level:
     net.javacrumbs.shedlock: DEBUG
+    com.openhtmltopdf: WARN
