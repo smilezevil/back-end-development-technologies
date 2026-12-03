@@ -1,0 +1,1 @@
+<html><body><#if doc.discounted>знижка</body></html>
