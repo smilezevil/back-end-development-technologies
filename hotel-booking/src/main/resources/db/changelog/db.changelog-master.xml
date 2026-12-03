@@ -11,5 +11,6 @@
     <include file="db/changelog/migrations/004-audit-schema.xml" relativeToChangelogFile="false"/>
     <include file="db/changelog/migrations/005-batch-schema.xml" relativeToChangelogFile="false"/>
     <include file="db/changelog/migrations/006-room-versioning.xml" relativeToChangelogFile="false"/>
+    <include file="db/changelog/migrations/007-booking-documents.xml" relativeToChangelogFile="false"/>
 
 </databaseChangeLog>
